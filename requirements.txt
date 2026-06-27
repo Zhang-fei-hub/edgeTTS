@@ -1,0 +1,30 @@
+# AI 智能配音工坊 - Python 依赖
+# ====================================
+# 安装: pip install -r requirements.txt
+#
+# 注意: Kivy 在部分平台需要先安装系统依赖
+#   Linux: sudo apt install python3-dev libgstreamer1.0-dev
+#   macOS: brew install pkg-config sdl2 sdl2_image sdl2_ttf sdl2_mixer gstreamer
+
+# ── TTS 核心 ─────────────────────
+edge-tts>=7.0.0
+pydub>=0.25.1
+
+# ── GUI 框架 ─────────────────────
+# Kivy 2.3.x 需要直接安装（pre-release wheels 才可用）
+# 如果 pip 找不到，使用: pip install kivy --pre
+kivy>=2.3.0
+kivymd>=1.2.0
+
+# ── 打包工具 ─────────────────────
+pyinstaller>=6.0.0
+plyer>=2.0.0
+
+# ── 运行时依赖（edge-tts 的传递依赖，打包时需显式声明） ──
+aiohttp>=3.9.0
+certifi>=2023.0.0
+async-timeout>=4.0.0
+
+# ── 移动端（可选） ────────────────
+# buildozer>=1.5.0  # Android 打包（Linux/WSL 下使用）
+# kivy-ios           # iOS 打包（仅 macOS + Xcode）
